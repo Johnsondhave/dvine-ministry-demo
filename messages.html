@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages &amp; Sermons — Divine Inspiration Ministry</title>
+  <meta name="description" content="Watch and listen to powerful messages from Rev. Fr. Augustine Nnadi of Divine Inspiration Ministry." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Messages-specific styles */
+    .messages-page { padding: 80px 0 100px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+      align-items: center;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.05em;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .filter-search {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 18px;
+      gap: 8px;
+    }
+    .filter-search input {
+      border: none;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: transparent;
+      width: 180px;
+    }
+    .filter-search i { color: var(--text-light); }
+
+    /* Featured sermon */
+    .featured-sermon {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 64px;
+      box-shadow: var(--shadow-deep);
+    }
+    .featured-video {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+    .featured-video img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    .featured-play {
+      position: absolute; inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .featured-play .play-btn {
+      width: 72px; height: 72px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .featured-play .play-btn:hover { transform: scale(1.1); }
+    .featured-badge {
+      position: absolute;
+      top: 20px; left: 20px;
+      padding: 6px 16px;
+      background: var(--gold);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .featured-info {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-info .section-label { color: var(--gold-light); }
+    .featured-info h2 {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .featured-info p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .sermon-stats {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .sermon-stat {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sermon-stat i { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .featured-sermon { grid-template-columns: 1fr; }
+      .featured-info { padding: 28px; }
+      .filter-search { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" role="navigation">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">D</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Divine Inspiration</span>
+        <span class="nav-brand-sub">Ministry</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="messages.html" class="active">Messages</a></li>
+      <li><a href="events.html">Programs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html#prayer" class="btn btn-primary nav-cta">Prayer Request</a>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="messages.html">Messages</a>
+  <a href="events.html">Programs</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>Messages &amp; Sermons</h1>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <span style="color: rgba(255,255,255,0.5);">Messages</span>
+  </div>
+</div>
+
+<!-- MESSAGES PAGE -->
+<section class="messages-page">
+  <div class="container">
+
+    <!-- Featured Sermon -->
+    <div class="featured-sermon fade-in">
+      <div class="featured-video">
+        <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=800&q=80" alt="Latest sermon" />
+        <div class="featured-play">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="featured-badge">⭐ Latest Message</div>
+      </div>
+      <div class="featured-info">
+        <span class="section-label">Featured Sermon</span>
+        <h2>Walking in Unshakeable Faith</h2>
+        <p>Discover how to anchor your soul in the promises of God even when circumstances speak otherwise. Fr. Augustine shares profound insights on activating faith at its highest level.</p>
+        <div class="sermon-stats">
+          <div class="sermon-stat"><i class="far fa-calendar"></i> May 4, 2025</div>
+          <div class="sermon-stat"><i class="far fa-clock"></i> 58 min</div>
+          <div class="sermon-stat"><i class="fas fa-eye"></i> 3,241 views</div>
+        </div>
+        <a href="#" class="btn btn-primary"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active">All Messages</button>
+      <button class="filter-btn">Faith</button>
+      <button class="filter-btn">Healing</button>
+      <button class="filter-btn">Prayer</button>
+      <button class="filter-btn">Prophecy</button>
+      <button class="filter-btn">Purpose</button>
+      <button class="filter-btn">Family</button>
+      <div class="filter-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search messages..." />
+      </div>
+    </div>
+
+    <!-- Sermons Grid -->
+    <div class="messages-grid">
+
+      <!-- Cards 1–9 -->
+      <article class="sermon-card fade-in">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Faith</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Apr 27, 2025</span><span><i class="far fa-clock"></i> 64 min</span></div>
+          <h3 class="sermon-title">Divine Healing Is Your Inheritance</h3>
+          <p class="sermon-excerpt">God's will for your body is complete wholeness. Learn the scriptural foundations of divine health.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-1">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1553729784-e91953dec042?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Purpose</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Apr 20, 2025</span><span><i class="far fa-clock"></i> 52 min</span></div>
+          <h3 class="sermon-title">Chosen Before the Foundation</h3>
+          <p class="sermon-excerpt">You are not here by accident. Explore your divine destiny and the calling God has placed on your life.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-2">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Prayer</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Apr 13, 2025</span><span><i class="far fa-clock"></i> 47 min</span></div>
+          <h3 class="sermon-title">The Weapons of Our Warfare</h3>
+          <p class="sermon-excerpt">Understanding spiritual authority and how to enforce the victory Christ has already won on your behalf.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Family</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Apr 6, 2025</span><span><i class="far fa-clock"></i> 61 min</span></div>
+          <h3 class="sermon-title">Building a Kingdom-Centred Home</h3>
+          <p class="sermon-excerpt">Practical wisdom for building marriages and families that reflect the love, order, and grace of God.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-1">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Prophecy</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Mar 30, 2025</span><span><i class="far fa-clock"></i> 55 min</span></div>
+          <h3 class="sermon-title">The Prophetic Season We Are In</h3>
+          <p class="sermon-excerpt">A prophetic overview of what God is saying to the church and to Nigeria in this crucial moment of history.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-2">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Healing</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Mar 23, 2025</span><span><i class="far fa-clock"></i> 70 min</span></div>
+          <h3 class="sermon-title">Rivers in the Desert Place</h3>
+          <p class="sermon-excerpt">When life brings you to dry, barren places — God promises to bring rivers. A word for every dry season.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1470019693664-1d202d2be176?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Faith</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Mar 16, 2025</span><span><i class="far fa-clock"></i> 49 min</span></div>
+          <h3 class="sermon-title">Positioned for a Miracle</h3>
+          <p class="sermon-excerpt">What does it mean to position yourself for a miracle? Faith, expectation, and spiritual alignment explained.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-1">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1510024861872-36de1ef5b6ac?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Purpose</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Mar 9, 2025</span><span><i class="far fa-clock"></i> 43 min</span></div>
+          <h3 class="sermon-title">The Spirit of Excellence</h3>
+          <p class="sermon-excerpt">Daniel had an excellent spirit — and it opened impossible doors. Discover the biblical secret of standing out.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="sermon-card fade-in fade-in-delay-2">
+        <div class="sermon-thumb">
+          <img src="https://images.unsplash.com/photo-1533000759938-aa0ba70beceb?w=600&q=80" alt="Sermon" loading="lazy" />
+          <div class="sermon-play"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+          <span class="sermon-tag">Prayer</span>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-meta"><span><i class="far fa-calendar-alt"></i> Mar 2, 2025</span><span><i class="far fa-clock"></i> 58 min</span></div>
+          <h3 class="sermon-title">When Heaven Opens</h3>
+          <p class="sermon-excerpt">Exploring the conditions and prayers that open heavenly portals and bring down God's manifested presence.</p>
+          <a href="#" class="sermon-link">Watch Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+    </div><!-- /.messages-grid -->
+
+    <!-- Load More -->
+    <div style="text-align: center; margin-top: 56px;">
+      <button class="btn btn-dark" onclick="this.textContent = 'Loading...'">
+        Load More Messages
+      </button>
+      <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-light);">
+        Showing 9 of 120+ messages
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand" style="display:inline-flex; margin-bottom:20px;">
+          <div class="nav-logo">D</div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Divine Inspiration</span>
+            <span class="nav-brand-sub">Ministry</span>
+          </div>
+        </a>
+        <p>Raising kingdom leaders through the Word of God, fervent prayer, and the power of the Holy Spirit.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="messages.html">Messages</a></li>
+          <li><a href="events.html">Programs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Sermon Archive</a></li>
+          <li><a href="#">Devotionals</a></li>
+          <li><a href="#">Prayer Guide</a></li>
+          <li><a href="#">Books &amp; Materials</a></li>
+          <li><a href="#">Give Online</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact Info</h4>
+        <p><span>📍</span> Plot 14, Kingdom Avenue, Wuse Zone 3, Abuja, FCT, Nigeria</p>
+        <p><span>📞</span> +234 800 000 0000</p>
+        <p><span>✉️</span> info@divineinspiration.org</p>
+        <p><span>🕐</span> Office Hours: Mon – Fri, 9 AM – 5 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Divine Inspiration Ministry. All rights reserved.</p>
+      <p style="color: rgba(255,255,255,0.25);">Designed with ✝ for the Kingdom</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="alert"></div>
+<script src="script.js"></script>
+<script>
+  // Filter button toggle
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
